@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
@@ -24,7 +26,7 @@ jobs:
             fuse3 python3
       - name: Set up build directory
         run: |
-          meson setup builddir
+          meson setup build
       - uses: pre-commit/action@v3.0.1
         with:
           extra_args: --all-files --hook-stage pre-commit
